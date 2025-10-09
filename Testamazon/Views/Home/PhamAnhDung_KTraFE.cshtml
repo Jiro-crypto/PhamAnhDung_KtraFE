@@ -1,0 +1,377 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Bài Ktra FE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="~/Content/StyleSheet1.css" />
+ 
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="@Url.Action("Home", "Home")"><img src="~/Content/Image/cb668cd9b0bf1220046193aa966a19cc.jpg" alt="logo"></a>
+            </div>
+            <div class="address">
+                <a href="#" class="deliver">Deliver</a>
+                <div class="map-icon">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <a href="#" class="location">VietNam</a>
+                </div>
+            </div>
+            <div class="nav-search">
+                <div class="search-dropdown">
+                    <select class="select-search">
+                        <option>All</option>
+                        <option>All Departments</option>
+                        <option>Arts & Crafts</option>
+                        <option>Automotive</option>
+                        <option>Books</option>
+                        <option>Clothing, Shoes & Jewelry</option>
+                        <option>Electronics</option>
+                        <option>Home & Kitchen</option>
+                    </select>
+                </div>
+                <input type="text" placeholder="Search Amazon" class="search-input">
+                <button class="search-button">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+            </div>
+
+
+
+            <div class="language">
+                <img src="https://flagcdn.com/w20/us.png" alt="EN" class="flag">
+                <select>
+                    <option>EN</option>
+                    <option>VN</option>
+                    <option>JP</option>
+                </select>
+            </div>
+
+
+            <div class="sign-in">
+                <a href="#">
+                    <p>Hello, sign in</p>
+                    <span>Account &amp; Lists</span>
+                </a>
+            </div>
+            <div class="returns">
+                <a href="#">
+                    <p>Returns</p>
+                    <span>&amp; Orders</span>
+                </a>
+            </div>
+
+            @*Dong dung cho cart va noi dung de hien popup*@
+            <div class="cart" onclick="toggleCartPopup()">
+                <i class="fa fa-shopping-cart cart-icon"></i>
+                <p>Cart</p>
+                <span class="cart-count">4</span>
+
+                <div id="cartPopup" class="cart-popup">
+                    <div class="cart-subtotal">
+                        <span>Subtotal</span>
+                        <span class="subtotal-amount">$168.17</span>
+                        <button class="go-to-cart">Go to Cart</button>
+                    </div>
+
+                    <div class="cart-item">
+                        <img src="~/Content/Image/giayxanh.jpg" alt="Product 1">
+                        <div class="item-price">$98.00</div>
+                        <div class="quantity-control yellow-border">
+                            <button class="delete-btn"><i class="fa fa-trash"></i></button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <img src="~/Content/Image/aoxanhgido.jpg" alt="Product 2">
+                        <div class="limited-time">Limited time</div>
+                        <div class="item-price">$23.39</div>
+                        <div class="quantity-control yellow-border">
+                            <button>-</button>
+                            <span>3</span>
+                            <button>+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </nav>
+
+        <div class="banner">
+            <div class="banner-content">
+                <div class="panel">
+                    <span class="material-symbols-outlined">menu</span>
+                    <a href="#">All</a>
+                </div>
+
+                <ul class="links">
+                    <li><a href="#">Today's Deals</a></li>
+                    <li><a href="#">Customer Service</a></li>
+                    <li><a href="#">Registry</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Sell</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu">
+        <div>Clothing,Shoes & Jewelry </div>
+        <div>Women</div>
+        <div>Clothing</div>
+        <div>Tops, Tees & Blouses</div>
+        <div>T-Shirt</div>
+    </div>
+
+    <div class="product-page">
+
+        <!-- Left: Gallery -->
+        <div class="gallery">
+            <div class="thumbnail-list" id="thumbnailList">
+                <img src="~/Content/Image/h1.jpg" onclick="changeImage(this)">
+                <img src="~/Content/Image/h2.jpg" onclick="changeImage(this)">
+                <img src="~/Content/Image/h3.jpg" onclick="changeImage(this)">
+                <img src="~/Content/Image/h4.jpg" onclick="changeImage(this)">
+                <img src="~/Content/Image/h5.jpg" onclick="changeImage(this)">
+                <img src="~/Content/Image/h6.jpg" onclick="changeImage(this)" />
+            </div>
+            <div class="main-image">
+                <img id="mainImage" src="~/Content/Image/h1.jpg">
+            </div>
+        </div>
+
+        <!-- Middle: Product Info -->
+        <div class="product-info">
+            <a href="https://www.amazon.com/stores/Sherosa/page/01E8818E-736C-405F-869F-E3E6DC8EAC87?lp_asin=B08R19VQP8&ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto" style="color:blue;">Visit the Sherosa Store</a>
+            <h1>Sherosa Women's 3/4 Sleeve Shirts V Neck Casual Henley Work Tops Blouses</h1>
+            <div class="rating">
+                <span class="score">4.2</span>
+                <span class="stars">⭐⭐⭐⭐☆</span>
+                <a href="https://www.amazon.com/Womens-Sleeve-Casual-Neckline-Henley/dp/B08QZN59KJ/ref=sr_1_1?crid=Z117GEVJTVJM&dib=eyJ2IjoiMSJ9.CXnHQfvXAPwgEoNGxXW-YjGlp38H3cRWL_nFQNvKei9t1wc9qzQ8E14j0njASYwCOSrj4xhJW7UQsbLM7jWefFZULvixU4rbegXaPD5V89OWiI-E4EvILl17Fuq1O7f6P4R-oFHk1QeU17_npPSdaAbv2hu017aJV_JimxCLlOyvOGl8bLshZrjHo-bb8gwSnKD17UzCVsDPJsZ6dkDn1xo11bSCSPP_gnwaX5-UxvlEE4A7aj6ftvkpQ8QTlKMRsQiBuIWsqp2TzbHrymYl5_BBfb7jTg-89EZfG90CdAk.s-YVI-CFFJM3CNNbt2IdHtTFt8Csvjw4Etgx1GSPyIo&dib_tag=se&keywords=sherosa%2Bwomen%27s%2B3%2F4%2Bsleeve%2Bshirts%2Bv%2Bneck%2Bcasual%2Bhenley%2Bwork%2Btops%2Bblouses&qid=1759736809&sprefix=%2Caps%2C423&sr=8-1&th=1&psc=1#averageCustomerReviewsAnchor" style="color:blue;" class="count">3,159</a>
+            </div>
+
+            <hr style="margin: 5px 0;">
+
+            @*Dong gia tien va giam gia san pham*@
+            <div class="price-row">
+                <div class="discount">-11%</div>
+                <div class="price">$19<span class="price-cents">87</span></div>
+            </div>
+            <div class="old-price">
+                Typical price:
+                <span class="strike">$22.39</span>
+                <span class="info-icon">
+                    i
+                    <span class="tooltip-text">
+                        The Typical Price is determined using the 90-day median price paid by customers
+                        for the product in the Amazon store. We exclude prices paid by customers for
+                        the product when it has been on promotion for a limited time and prices paid
+                        in the Amazon Haul store.
+                    </span>
+                </span>
+            </div>
+
+            @*Dong phi van chuyen vo VN*@
+            <div class="shipping-info">
+                <span>$45.08 Shipping & Import Charges to Vietnam</span>
+                <a id="detailsLink" style="color:blue; cursor:pointer;">Details ▾</a>
+            </div>
+
+            @*Dong discount san pham*@
+            <div class="discount-banner">
+                <span class="green-box">Save 5%</span>
+                <span>on 2 select item(s)</span>
+                <a href="https://www.amazon.com/promotion/psp/AU4Y2FG1WCJ7G?ref=psp_pc_cart_collapse&redirectAsin=B08QZN59KJ&redirectMerchantId=A3NJ1IANN9R5S3" target="_blank" class="shop-link">Shop items</a>
+            </div>
+
+            <!-- Overlay + Popup -->
+            <div class="overlay" id="overlay"></div>
+
+            <div class="popup" id="popupBox">
+                <button class="close-btn" id="closePopup">×</button>
+                <div class="popup-header">Shipping & Fee Details</div>
+                <hr>
+                <table>
+                    <tr><td>Price</td><td>$22.39</td></tr>
+                    <tr><td>AmazonGlobal Shipping</td><td>$28.30</td></tr>
+                    <tr><td style="color:blue;">Estimated Import Charges</td><td>$15.83</td></tr>
+                    <tr><td colspan="2"><hr></td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>$66.52</strong></td></tr>
+                </table>
+            </div>
+
+            <div class="color-options">
+                <h4>Color: <span id="selectedColor" style="font-weight:bold; color:black;">Purple</span></h4>
+                <div class="colors">
+
+                    <img src="/Content/Image/hinhdentim.jpg"
+                         data-color="Purple"
+                         data-main="/Content/Image/hinhdentim.jpg"
+                         data-thumbnails='["/Content/Image/h1.jpg","/Content/Image/h2.jpg","/Content/Image/h3.jpg","/Content/Image/h4.jpg","/Content/Image/h5.jpg","/Content/Image/h6.jpg" ]'
+                         alt="Purple">
+
+                    <img src="/Content/Image/hinhtrang.jpg"
+                         data-color="White"
+                         data-main="/Content/Image/hinhtrang.jpg"
+                         data-thumbnails='["/Content/Image/hinhtrang.jpg","/Content/Image/h2trang.jpg","/Content/Image/h3trang.jpg","/Content/Image/h4trang.jpg","/Content/Image/h5trang.jpg","/Content/Image/hinhtrang.jpg"]'
+                         alt="White">
+
+                    <img src="/Content/Image/hinhxanhbien.jpg"
+                         data-color="Blue"
+                         data-main="/Content/Image/hinhxanhbien.jpg"
+                         data-thumbnails='["/Content/Image/hinhxanhbien.jpg","/Content/Image/h2xanhbien.jpg","/Content/Image/h3xanhbien.jpg","/Content/Image/h4xanhbien.jpg","/Content/Image/h5xanhbien.jpg","/Content/Image/hinhxanhbien.jpg"]'
+                         alt="Blue">
+
+                    <img src="/Content/Image/hinhnau.jpg"
+                         data-color="Brown"
+                         data-main="/Content/Image/hinhnau.jpg"
+                         data-thumbnails='["/Content/Image/hinhnau.jpg","/Content/Image/h2nau.jpg","/Content/Image/h3nau.jpg","/Content/Image/h4nau.jpg","/Content/Image/h5nau.jpg","/Content/Image/hinhnau.jpg" ]'
+                         alt="Brown">
+
+                    <img src="/Content/Image/hinhcream.jpg"
+                         data-color="Cream"
+                         data-main="/Content/Image/hinhcream.jpg"
+                         data-thumbnails='["/Content/Image/hinhcream.jpg","/Content/Image/h2cream.jpg","/Content/Image/h3cream.jpg","/Content/Image/h4cream.jpg","/Content/Image/h5cream.jpg","/Content/Image/hinhcream.jpg" ]'
+                         alt="Cream">
+
+                    <img src="/Content/Image/hinhpeacockblue.jpg"
+                         data-color="Peacock Blue"
+                         data-main="/Content/Image/hinhpeacockblue.jpg"
+                         data-thumbnails='["/Content/Image/hinhpeacockblue.jpg","/Content/Image/h2peacockblue.jpg","/Content/Image/h3peacockblue.jpg","/Content/Image/h4peacockblue.jpg","/Content/Image/h5peacockblue.jpg","/Content/Image/hinhpeacockblue.jpg" ]'
+                         alt="Peacock Blue">
+
+                    <img src="/Content/Image/hinhcam.jpg"
+                         data-color="Orange"
+                         data-main="/Content/Image/hinhcam.jpg"
+                         data-thumbnails='["/Content/Image/hinhcam.jpg","/Content/Image/hinhcam.jpg","/Content/Image/hinhcam.jpg","/Content/Image/hinhcam.jpg","/Content/Image/hinhcam.jpg","/Content/Image/hinhcam.jpg"]'
+                         alt="Orange">
+                </div>
+            </div>
+
+
+            <div class="size-options">
+                <h4>
+                    Size: <span id="selectedSize" style="color:black; font-weight:bold;"></span>
+                </h4>
+                <button>Small</button>
+                <button>Medium</button>
+                <button>Large</button>
+                <button>X-Large</button>
+                <button>XX-Large</button>
+            </div>
+
+            @*Mo bang Size Chart*@
+            <div class="size-chart-link" style="margin-top: 10px;">
+                <a id="sizeChartLink" style="color:blue; cursor:pointer;">Size Chart ▾</a>
+            </div>
+
+            <div class="popup" id="sizeChartPopup">
+                <button class="close-btn" id="closeSizeChart">×</button>
+                <div class="popup-header">Size Chart</div>
+                <hr>
+                <table>
+                    <tr><th>Brand Size</th><th>Bust (in)</th><th>Sleeve Length (in)</th><th>Length (in)</th></tr>
+                    <tr><td>S</td><td>36.2</td><td>16.5</td><td>25.6</td></tr>
+                    <tr><td>M</td><td>38.6</td><td>16.9</td><td>26.0</td></tr>
+                    <tr><td>L</td><td>40.9</td><td>17.3</td><td>26.4</td></tr>
+                    <tr><td>XL</td><td>44.1</td><td>17.7</td><td>27.6</td></tr>
+                    <tr><td>XXL</td><td>48.0</td><td>18.1</td><td>27.9</td></tr>
+                </table>
+            </div>
+            <br />
+            <div class="details">
+                <h3>Product details</h3>
+                <div>Fabric type: 65% Polyester, 35% Rayon</div>
+                <div>Care instructions: Hand Wash Only</div>
+                <div>Origin: Imported</div>
+                <div>Closure type: Pull On</div> <br />
+            </div>
+
+            <hr style="margin: 5px 0;">
+
+            <div class="about-item">
+                <h3>About this item</h3>
+                <ul class="about-list">
+                    <li>Stylish Design: The basic tops with 3/4 length sleeve,v neck,loose style,solid color,curved hem and front pleated design;it will never go out of style.blouses for women.womens blouses.womens tops and blouses.</li>
+                    <li>This elegant shirts is perfect for women,ladies and juniors.V-neck details will make the neck appear longer.The white shirt may be a bit see-through, light-colored underwear is recommended</li>
+                    <li>Suitable Occasion: The flowy shirts with three-quarter sleeve is suit for casual,work,office,home,shopping,daily life.The notch v neck tops will be the pefect wear with in spring summer autumn and winter</li>
+                    <li>Match: The fashionable tops can match with leggings,pants,coat,skinny jeans,shorts or skirt,and it will be a essential in your wardrobe.It is a wonderful gift for mom,daughter and friends</li>
+                    <li>Note: Please refer to the size chart when ordering.Due to different computer monitors,there may be color differences between pictures and products.Due to manual measurement,there may be an error of 1-3cm</li>
+                </ul>
+            </div>
+
+            <div class="report-link">
+                <i class="fa-regular fa-comment-dots"></i>
+                <span>Report an issue with this product or seller</span>
+            </div>
+
+            <hr style="margin: 5px 0;">
+
+            <!-- Similar Item Section -->
+            <div class="similar-item">
+                <h3>Similar item to consider</h3>
+                <div class="similar-card">
+                    <img src="~/Content/Image/hinhaohong.jpg" alt="Similar Item">
+                    <div class="similar-info">
+                        <a href="https://www.amazon.com/Amazon-Essentials-Womens-Sleeve-Popover/dp/B07Y8TGGV5/"
+                           target="_blank" class="similar-link">
+                            Amazon Essentials Women's 3/4 Sleeve Button Popover Shirt, Loose-Fit V-Neck Blouse
+                        </a>
+                        <div class="rating">
+                            <span class="stars">⭐⭐⭐⭐☆</span>
+                            <span class="count" style="color:#007185;">(4,472)</span>
+                        </div>
+                        <div class="price">$7.90</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Right: Buy Box -->
+        <div class="buy-box">
+            <div class="price">
+                $<span class="price-main">19</span><span class="price-cents">87</span>
+            </div>
+            <div class="shipping">$45.08 Shipping & Import Charges to Vietnam <a href="#">Details</a></div>
+            <div class="delivery">Delivery <strong>Monday, November 10</strong></div>
+
+            <div class="stock">Only 1 left in stock - order soon.</div>
+
+            <button class="btn add">Add to Cart</button>
+            <button class="btn buy">Buy Now</button>
+
+            <div class="extra-info">
+                Ships from <strong>Amazon</strong><br>
+                Sold by <strong>Sherosa</strong><br>
+                Returns <a href="#">30-day refund / replacement</a><br>
+                Packaging <a href="#">Ships in product packaging</a>
+            </div>
+
+            <div class="gift">
+                <input type="checkbox" id="gift">
+                <label for="gift">Add a gift receipt for easy returns</label>
+            </div>
+
+            <hr style="margin: 5px 0;">
+            <hr style="margin: 5px 0;">
+
+            <button class="add-list">Add to List</button>
+        </div>
+    </div>
+    <script src="~/Scripts/JavaScript.js"></script>
+</body>
+</html>
